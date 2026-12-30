@@ -35,7 +35,7 @@ h2 { font: 400 28px/38px 'DM Serif Display', Georgia, serif; padding: 0 20px; }
 
 /* Struttura */
 header { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 42px; }
-.menu { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 10px; }
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 10px; font-size: 17px; line-height: 21px; }
 .menu button { justify-self: center; }
 .menu button::after { inset: -10px -28px; }
 .selettore { display: flex; justify-content: space-between; padding: 0 20px; }

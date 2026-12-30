@@ -9,8 +9,7 @@ const unisci = a => a.length === 3 ? 'Tutti' : a.map(k => NOMI[k]).join(' e ');
 
 // ---------- date ----------
 const due = n => String(n).padStart(2, '0');
-// Fino alle 6 del mattino vale ancora la sera prima.
-const oggi = () => { const d = new Date(Date.now() - 6 * 36e5); return `${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}`; };
+const oggi = () => { const d = new Date(); return `${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}`; };
 const dataCorta = s => `${s.slice(8)}/${s.slice(5, 7)}/${s.slice(2, 4)}`;
 const dataLunga = s => {
   const d = new Date(s + 'T12:00'), vecchia = Date.now() - d > 200 * 864e5;
@@ -248,8 +247,15 @@ app.addEventListener('change', e => {
 addEventListener('hashchange', () => { if (!schermo || schermo.tipo === 'errore') { schermo = null; disegna(); } });
 let largo = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; if (!schermo) disegna(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiorna(); });
-setInterval(() => { if (!document.hidden && !vincitore) aggiorna(); }, 30000);
+// Se la pagina resta aperta oltre la mezzanotte, la data torna da sola a quella di oggi.
+let giornata = oggi();
+function nuovoGiorno() {
+  if (giornata === oggi()) return;
+  giornata = oggi(); giorno = null;
+  if (!schermo && !bozza && dove() === 'home') disegna();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { nuovoGiorno(); aggiorna(); } });
+setInterval(() => { nuovoGiorno(); if (!document.hidden && !vincitore) aggiorna(); }, 30000);
 
 disegna();
 aggiorna();

@@ -1,0 +1,16 @@
+{
+  "name": "Biliardo dei single",
+  "short_name": "Biliardo",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#174236",
+  "theme_color": "#174236",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/icona-tonda-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

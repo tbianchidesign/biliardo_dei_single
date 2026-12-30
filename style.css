@@ -8,14 +8,14 @@
   --bucci: #dcb800;
   --sfondo: #174236;
   --bianco: #fff;
-  --sopra: 32px; /* spazio sopra il menu nel browser */
+  --sopra: max(32px, env(safe-area-inset-top) + 14px); /* spazio sopra il menu */
 }
-/* Aperto dalla schermata Home c'è la barra di stato: 61 px come nel Figma */
-@media (display-mode: standalone) { :root { --sopra: max(61px, env(safe-area-inset-top) + 10px); } }
 
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 html { background: var(--sfondo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: var(--sfondo); color: var(--bianco); font: 400 20px/24px 'Instrument Sans', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+/* Fascia verde piena in cima: da iOS 26, senza, l'iPhone sfuma la parte alta della pagina */
+body::before { content: ''; position: fixed; z-index: 2; top: 0; left: 0; right: 0; height: max(14px, env(safe-area-inset-top)); background: var(--sfondo); pointer-events: none; }
 #app { max-width: 430px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--sopra) 0 calc(50px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 64px; }
 
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
